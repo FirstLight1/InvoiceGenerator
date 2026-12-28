@@ -1,33 +1,35 @@
 ================
 InvoiceGenerator
 ================
-.. image:: https://travis-ci.org/by-cx/InvoiceGenerator.svg?branch=master
-    :target: https://travis-ci.org/by-cx/InvoiceGenerator
-    
-.. image:: https://img.shields.io/pypi/v/InvoiceGenerator.svg
-  :target: https://pypi.python.org/pypi/InvoiceGenerator/
-  :alt: Latest Version
 
-This is library to generate a simple invoices.
-Currently supported formats are PDF and XML for Pohoda accounting system.
-PDF invoice is based on ReportLab.
+Changes from upstream
+=====================
 
-.. image:: https://raw.githubusercontent.com/mezka/InvoiceGenerator/master/example_with_vat.png
-   :alt: Example image of invoice
-   :width: 25%
+This fork of ``InvoiceGenerator`` adds Slovak invoice formatting, payment QR options, credit notes and configurable titles. The package name is shared with upstream. Install this checkout in a virtual environment to use these additions.
 
-Installation
-============
+.. code-block:: sh
 
-Run this command as root::
+    git clone https://github.com/FirstLight1/InvoiceGenerator.git
+    cd InvoiceGenerator
+    python -m pip install .
 
-	pip install InvoiceGenerator
+* Set ``invoice.title`` to customize the heading. Long descriptions wrap in the item table.
+* Set ``invoice.qr_payment_amount`` or ``invoice.qr_due_date`` to override payment details. Check the QR amount separately from the invoice total.
+* Use ``CreditNote`` from ``InvoiceGenerator.api`` and set ``original_number`` to identify the original invoice. The class negates item prices automatically.
+* See the `Slovak example <test_slovak_translation.py>`_ and `invoice with a note <test_note.py>`_. Check the output paths before running examples. The Slovak example uses a machine-specific absolute path.
 
-If you want upgrade to new version, add ``--upgrade`` flag::
+Before releasing a change, render an invoice with and without VAT, a multipage order with long descriptions, and a credit note. Verify totals, accented characters, page breaks and the payment details on the QR code.
 
-	pip install InvoiceGenerator --upgrade
+Upstream reference
+==================
 
-You can use setup.py from GitHub repository too::
+The original library supports PDF and XML for the Pohoda accounting system. PDF rendering uses ReportLab. The following example illustrates the original layout.
+
+.. image:: example_with_vat.png
+   :alt: Sample invoice with VAT
+   :width: 50%
+
+Historical upstream installation instructions::
 
 	python setup.py install
 
